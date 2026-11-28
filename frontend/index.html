@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrderFlow AI — Artisan Lane Demo</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="top"><div class="logo">⬢ OrderFlow AI</div>
+<nav class="nav">
+<button onclick="show('view-home')">Home</button><button onclick="show('view-shop');renderProducts()">Shop</button>
+<button onclick="show('view-track');renderTracking()">Track Order</button><button onclick="show('view-notifications');renderNotifications()">Notifications</button>
+<button onclick="openAuth('customer','login')">Login</button><button onclick="show('view-dashboard');renderDashboard()">Seller Dashboard</button>
+</nav></header>
+<main>
+<!-- LANDING -->
+<section id="view-home">
+  <div class="hero"><h1>Turn Your Social Links into Sales<br>with AI Chat Checkout</h1>
+  <p>Sellers on Instagram &amp; WhatsApp paste one smart link. Our AI handles customer questions, collects custom requirements, and processes orders directly into your dashboard.</p>
+  <div class="role-gate">
+    <p class="role-gate-title">Get started — who are you?</p>
+    <div class="role-gate-btns">
+      <button class="role-btn" onclick="openAuth('customer','login')">🛍️<span>I am a Customer</span><small>Shop, order &amp; track deliveries</small></button>
+      <button class="role-btn seller" onclick="openAuth('seller','login')">🏪<span>I am a Seller</span><small>Sell, manage orders &amp; approvals</small></button>
+    </div>
+  </div>
+  <p><button class="ghost" onclick="show('view-product');openProduct(1)">▶ Watch the Demo Flow</button></p></div>
+  <div class="grid">
+    <div class="card"><h3>1. Create Product Link</h3><p class="muted">Ready-to-sell or Customizable</p></div>
+    <div class="card"><h3>2. Customer Chats with AI</h3><p class="muted">Guides ordering and collects customization step by step</p></div>
+    <div class="card"><h3>3. Order Syncs to Dashboard</h3><p class="muted">Approvals, payments, shipping and tracking in one place</p></div>
+  </div>
+  <div class="stats"><div class="stat"><b>9,800+</b>Sellers</div><div class="stat"><b>₹3.1 Cr</b>Order Volume</div><div class="stat"><b>84%</b>Chat-to-Order Conversion</div><div class="stat"><b>1.6M</b>AI Conversations</div></div>
+  <h2 style="text-align:center">Featured Products</h2><div id="product-grid" class="grid"></div>
+</section>
+<!-- SHOP -->
+<section id="view-shop" class="hidden"><div class="wrap"><h2>Browse Products — Artisan Lane</h2><div id="product-grid-2" class="grid"></div><p class="muted">Use the Home page product cards or pick a product below:</p><div class="flex"><button onclick="openProduct(1)">Bamboo Desk Organizer</button><button onclick="openProduct(2)">Canvas Sling Bag</button><button onclick="openProduct(3)">Terracotta Planter</button></div></div></section>
+<!-- PRODUCT + CHAT -->
+<section id="view-product" class="hidden"><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+  <div class="card" id="product-detail"></div>
+  <div class="card"><h3>🤖 AI Order Assistant <small class="muted">• Online</small></h3>
+    <div id="chat-messages"></div>
+    <div class="flex" style="margin-top:10px"><input id="chat-input" placeholder="Ask anything or type to order..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send ➤</button></div>
+  </div></div></section>
+<!-- TRACKING -->
+<section id="view-track" class="hidden"><div class="wrap"><div class="phone" id="track-box">Loading tracking…</div></div></section>
+<!-- SELLER DASHBOARD -->
+<section id="view-dashboard" class="hidden"><div class="layout">
+  <aside class="side"><h3>OrderFlow AI</h3><a class="active">🏠 Dashboard</a><a>🔗 Product Links &amp; Catalog</a><a>🛒 Live Orders (132)</a><a>✓ Custom Approvals (5)</a><a>💬 AI Chat Analytics</a><a>👥 Customer Directory</a><a>⚙️ Payouts &amp; Settings</a></aside>
+  <div style="padding:22px"><h2>Seller Dashboard — Artisan Lane</h2><p class="muted">Last 30 Days (Nov 1 – Nov 24, 2026)</p>
+    <div class="kpis" id="dash-kpis"></div>
+    <div class="card" style="margin-top:18px"><h3>Revenue &amp; Link Performance</h3><p class="muted">Instagram Links (58%) • WhatsApp Broadcast (31%) • Direct Profile (11%)</p><div style="height:120px;background:linear-gradient(180deg,#dbeafe,#fff);border-radius:12px;display:flex;align-items:flex-end;padding:12px">📈 Steady growth this month</div></div>
+    <div class="card" style="margin-top:18px"><h3>Top Performing Product Links</h3><table><thead><tr><th>Product</th><th>Link Type</th><th>Clicks</th><th>Orders</th><th>Revenue</th><th></th></tr></thead><tbody id="dash-products"></tbody></table></div>
+    <div class="card" style="margin-top:18px"><h3>Recent Activity</h3><p>👥 New Custom Request submitted by Arjun M.</p><p>🛒 Order #AL-7290 marked shipped</p><p>💲 Payment received for #AL-7287</p>
+    <p><button onclick="show('view-approvals');renderApprovals()">Open Custom Approvals Queue →</button></p></div>
+  </div></div></section>
+<!-- APPROVALS / ORDER MANAGEMENT -->
+<section id="view-approvals" class="hidden"><div class="wrap"><h2>Order Management — Orders &amp; Custom Approvals</h2>
+  <div class="kpis"><div class="card">Total Orders<br><b>1,184</b></div><div class="card">Pending Approval<br><b>5</b></div><div class="card">Awaiting Payment<br><b>9</b></div><div class="card">Shipped Today<br><b>21</b></div></div>
+  <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-top:18px">
+    <div class="card"><h3>Custom Requests &amp; Approvals Queue</h3><table><thead><tr><th>Req</th><th>Customer</th><th>Product</th><th>Received</th><th>Status</th></tr></thead><tbody id="approvals-list"></tbody></table></div>
+    <div class="card" id="approval-detail">Select a request</div>
+  </div></div></section>
+<!-- NOTIFICATIONS -->
+<section id="view-notifications" class="hidden"><div class="wrap"><h2>Notifications</h2><div id="notif-list" style="display:grid;gap:12px"></div></div></section>
+</main>
+<!-- AUTH MODAL — opens from the Seller / Customer buttons, role pre-selected -->
+<div id="auth-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeAuth()">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeAuth()" aria-label="Close">✕</button>
+    <h2 id="auth-title">Customer Login</h2>
+    <p class="muted" id="auth-subtitle">Welcome back to OrderFlow AI</p>
+    <div class="auth-tabs">
+      <button type="button" id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+      <button type="button" id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">Create Account</button>
+    </div>
+    <!-- LOGIN (simple: email + password, no OTP) -->
+    <form id="auth-login-form" onsubmit="doLogin(event)">
+      <label>Email</label><input id="login-email" type="email" required>
+      <label>Password</label><input id="login-pass" type="password" required>
+      <button style="width:100%">Login</button>
+      <p class="muted" id="login-demo-hint"></p>
+    </form>
+    <!-- CREATE ACCOUNT (password + OTP verification for BOTH email and mobile) -->
+    <form id="auth-register-form" class="hidden" onsubmit="event.preventDefault()">
+      <label>Full Name</label><input id="reg-name" placeholder="Your full name" required>
+      <label>Email</label><input id="reg-email" type="email" placeholder="you@example.com" required>
+      <label>Mobile Number</label><input id="reg-phone" type="tel" placeholder="e.g. 9820012345" required>
+      <div id="reg-shop-field" class="hidden"><label>Shop Name</label><input id="reg-shop" placeholder="Your shop / store name"></div>
+      <label>Address</label><input id="reg-address" placeholder="Full address with PIN code" required>
+      <label>Password</label><input id="reg-pass" type="password" placeholder="Create a password" required>
+      <button type="button" id="send-otp-btn" style="width:100%" onclick="sendRegisterOtp()">Send OTP to Email &amp; Mobile</button>
+      <div id="otp-section" class="hidden">
+        <div id="demo-otp-box" class="demo-otp hidden"></div>
+        <label>Email OTP</label><input id="reg-otp-email" inputmode="numeric" maxlength="6" placeholder="6-digit code from email">
+        <label>Mobile OTP</label><input id="reg-otp-mobile" inputmode="numeric" maxlength="6" placeholder="6-digit code from SMS">
+        <button type="button" style="width:100%" onclick="verifyAndRegister()">Verify &amp; Create Account</button>
+        <p class="muted">Codes expire in 10 minutes. Wrong code? Just tap “Send OTP” again for fresh codes.</p>
+      </div>
+      <p id="auth-msg"></p>
+    </form>
+  </div>
+</div>
+<footer style="text-align:center;padding:28px" class="muted">OrderFlow AI — demo build for Artisan Lane. All data on this page is invented demo data.</footer>
+<script src="js/api.js"></script><script src="js/chatbot.js"></script><script src="js/app.js"></script>
+<script>
+// Shop grid mirrors home grid
+const _origRender = renderProducts; renderProducts = async function(){ await _origRender(); const g=document.getElementById('product-grid-2'); if(g) g.innerHTML=document.getElementById('product-grid').innerHTML; };
+</script>
+</body></html>
